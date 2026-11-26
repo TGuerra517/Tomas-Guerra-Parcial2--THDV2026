@@ -24,7 +24,8 @@ public class CameraLook : MonoBehaviour
 
     void Update()
     {
-        if (interfaz.EstaMostrandoMensaje())
+        if (interfaz.EstaMostrandoMensaje() ||
+     MenuPausa.EstaPausado)
         {
             return;
         }
@@ -42,6 +43,11 @@ public class CameraLook : MonoBehaviour
         transform.localRotation = Quaternion.Euler(
             verticalRotation, 0f, 0f
         );
+    }
+
+    public void CambiarSensibilidad(float multiplicador)
+    {
+        sensitivity = 3f * multiplicador;
     }
 }
 

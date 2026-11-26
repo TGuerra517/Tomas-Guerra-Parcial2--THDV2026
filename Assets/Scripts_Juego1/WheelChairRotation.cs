@@ -16,5 +16,10 @@ public class WheelChairRotation : MonoBehaviour
             transform.Rotate(0f, rotationSpeed * Time.deltaTime, 0f);
         }
     }
+
+    public void CambiarSensibilidad(float multiplicador)
+    {
+        rotationSpeed = 100f * multiplicador;
+    }
 }
 

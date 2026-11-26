@@ -47,6 +47,13 @@ public class UIInstrucciones : MonoBehaviour
 
     private void Update()
     {
+        // No permitimos abrir la guia durante la pausa.
+        if (MenuPausa.EstaPausado)
+        {
+            panelGuiaPalabras.SetActive(false);
+            return;
+        }
+
         // No permitimos abrir la guia antes de comenzar.
         if (!combateIniciado)
             return;
@@ -64,6 +71,10 @@ public class UIInstrucciones : MonoBehaviour
 
     private void ComenzarCombate()
     {
+        if (MenuPausa.EstaPausado)
+            return;
+
+
         panelTutorial.SetActive(false);
 
         textoAyudaTAB.SetActive(true);

@@ -185,6 +185,9 @@ public class UICombate : MonoBehaviour
 
     private void ContinuarPrologo()
     {
+        if (MenuPausa.EstaPausado)
+            return;
+
         indicePrologo++;
 
         if (indicePrologo < frasesPrologo.Length)
@@ -299,6 +302,9 @@ public class UICombate : MonoBehaviour
 
     private void SeleccionarPalabra(TipoPalabra tipo)
     {
+        if (MenuPausa.EstaPausado)
+            return;
+
         if (gestorCombate.CombateTerminado || esperandoDialogo || prologoActivo ||
         encuentroActivo)
             return;
@@ -385,6 +391,9 @@ public class UICombate : MonoBehaviour
 
     private void ContinuarDialogo()
     {
+        if (MenuPausa.EstaPausado)
+            return;
+
         if (finalActivo)
         {
             ContinuarFinal();
@@ -493,6 +502,9 @@ public class UICombate : MonoBehaviour
 
     private void ReiniciarCombate()
     {
+        if (MenuPausa.EstaPausado)
+            return;
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
