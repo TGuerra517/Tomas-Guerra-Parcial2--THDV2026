@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public enum TipoAfirmacion
@@ -7,27 +6,19 @@ public enum TipoAfirmacion
     Desvalorizacion
 }
 
-[CreateAssetMenu(fileName = "NuevaAfirmacion", menuName = "Duelo Interior/Afirmacion")]
-public class DatosAfirmacion : ScriptableObject
+[System.Serializable]
+public class DatosAfirmacion
 {
     [Header("Tipo de afirmacion")]
     public TipoAfirmacion tipoAfirmacion;
 
     [Header("Dialogos de la sombra")]
-
-    [TextArea(2, 4)]
-    public string dialogoConviccion;
-
-    [TextArea(2, 4)]
-    public string dialogoDuda;
-
-    [TextArea(2, 4)]
-    public string dialogoVulnerabilidad;
+    public DatosDialogo dialogoConviccion;
+    public DatosDialogo dialogoDuda;
+    public DatosDialogo dialogoVulnerabilidad;
 
     [Header("Respuesta ante una palabra ineficaz")]
-
-    [TextArea(2, 4)]
-    public string dialogoResistencia;
+    public DatosDialogo dialogoResistencia;
 
     [Header("Palabra mas efectiva")]
     public TipoPalabra palabraEfectiva;

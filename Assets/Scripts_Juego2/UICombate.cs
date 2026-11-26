@@ -342,7 +342,10 @@ public class UICombate : MonoBehaviour
             if (palabraFueEfectiva)
                 respuestaSombra = sombra.ObtenerDialogoActual();
             else
-                respuestaSombra = afirmacion.dialogoResistencia;
+                respuestaSombra = afirmacion != null &&
+     afirmacion.dialogoResistencia != null
+     ? afirmacion.dialogoResistencia.texto
+     : "";
         }
         else
         {

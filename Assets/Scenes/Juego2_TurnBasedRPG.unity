@@ -9967,8 +9967,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sombra
   afirmaciones:
-  - {fileID: 11400000, guid: 434c428068231d649a53efbc168a5fba, type: 2}
-  - {fileID: 11400000, guid: af69d8c2455ff7045bbf2603c47d265f, type: 2}
+  - tipoAfirmacion: 1
+    dialogoConviccion: {fileID: 11400000, guid: f7eb85b43c68e9b49b76230ca451c092, type: 2}
+    dialogoDuda: {fileID: 11400000, guid: 5b7ef1f11dd8f5d44add2bd319068f31, type: 2}
+    dialogoVulnerabilidad: {fileID: 11400000, guid: 8514fb0408aa3e548a026c6f39e40b07, type: 2}
+    dialogoResistencia: {fileID: 11400000, guid: 3bda7886f60a4bf4a860a09994c26770, type: 2}
+    palabraEfectiva: 1
+  - tipoAfirmacion: 0
+    dialogoConviccion: {fileID: 11400000, guid: 40bf9e5519a72d444a8e5001418a8ae6, type: 2}
+    dialogoDuda: {fileID: 11400000, guid: 75eb0f61c30123949b215c8de45020b6, type: 2}
+    dialogoVulnerabilidad: {fileID: 11400000, guid: 54bdf456596295145a8d7745f4b2fde6, type: 2}
+    dialogoResistencia: {fileID: 11400000, guid: 06e2622c68664f640b0992583c4c8235, type: 2}
+    palabraEfectiva: 0
   spriteSombra: {fileID: 1369069451}
   colorConviccion: {r: 0.78039217, g: 0.41960785, b: 0.44705883, a: 1}
   colorDuda: {r: 0.7294118, g: 0.5529412, b: 0.84705883, a: 1}

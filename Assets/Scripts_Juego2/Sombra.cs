@@ -63,13 +63,16 @@ public class Sombra : MonoBehaviour
         switch (estadoActual)
         {
             case EstadoSombra.Conviccion:
-                return afirmacion.dialogoConviccion;
+                return afirmacion.dialogoConviccion != null
+                    ? afirmacion.dialogoConviccion.texto : "";
 
             case EstadoSombra.Duda:
-                return afirmacion.dialogoDuda;
+                return afirmacion.dialogoDuda != null
+                    ? afirmacion.dialogoDuda.texto : "";
 
             case EstadoSombra.Vulnerabilidad:
-                return afirmacion.dialogoVulnerabilidad;
+                return afirmacion.dialogoVulnerabilidad != null
+                    ? afirmacion.dialogoVulnerabilidad.texto : "";
 
             default:
                 return "";
