@@ -13,25 +13,25 @@ MonoBehaviour:
   m_Name: InstruccionesControles
   m_EditorClassIdentifier: Assembly-CSharp::DatosPensamiento
   titulo: Como Jugar
-  contenido: 'Rueda del mouse: Avanzar y retroceder
+  contenido: 'Rueda del mouse/Stick izquierdo: Avanzar y retroceder
 
 
-    Click izquierdo: girar
-    hacia la izquierda
+    Click izquierdo/LT:
+    girar hacia la izquierda
 
 
-    Click derecho: girar hacia la derecha
+    Click derecho/RT: girar hacia la derecha
 
 
-    Mover el
-    mouse: mirar arriba y abajo
+    Mover
+    el mouse/Stick Derecho: mirar arriba y abajo
 
 
-    Barra espaciadora: Saltar
+    Barra espaciadora/R3: Saltar
 
 
-    Esc: Salir
-    del juego
+    Esc/Menu:
+    Menu de pausa
 
 
     Nota: El jugador puede moverse mientras esta en el aire'

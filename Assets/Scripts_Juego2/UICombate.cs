@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.EventSystems;
 
 public class UICombate : MonoBehaviour
 {
@@ -185,6 +186,7 @@ public class UICombate : MonoBehaviour
         panelPrologo.SetActive(true);
 
         ActivarBotonesPalabras(false);
+        SeleccionarBoton(botonContinuarPrologo);
     }
 
     private void ContinuarPrologo()
@@ -217,9 +219,11 @@ public class UICombate : MonoBehaviour
         botonContinuar.gameObject.SetActive(true);
 
         MostrarDialogo(
-        personajesEncuentro[indiceEncuentro],
-        frasesEncuentro[indiceEncuentro]
+            personajesEncuentro[indiceEncuentro],
+            frasesEncuentro[indiceEncuentro]
         );
+
+        SeleccionarBoton(botonContinuar);
     }
 
     private void ContinuarEncuentro()
@@ -258,9 +262,11 @@ public class UICombate : MonoBehaviour
         botonContinuar.gameObject.SetActive(true);
 
         MostrarDialogo(
-        victoriaFinal ? personajesVictoria[0] : personajesDerrota[0],
-        victoriaFinal ? frasesVictoria[0] : frasesDerrota[0]
+            victoriaFinal ? personajesVictoria[0] : personajesDerrota[0],
+            victoriaFinal ? frasesVictoria[0] : frasesDerrota[0]
         );
+
+        SeleccionarBoton(botonContinuar);
     }
 
     private void ContinuarFinal()
@@ -268,18 +274,18 @@ public class UICombate : MonoBehaviour
         indiceFinal++;
 
         string[] personajes = victoriaFinal
-        ? personajesVictoria
-        : personajesDerrota;
+            ? personajesVictoria
+            : personajesDerrota;
 
         string[] frases = victoriaFinal
-        ? frasesVictoria
-        : frasesDerrota;
+            ? frasesVictoria
+            : frasesDerrota;
 
         if (indiceFinal < frases.Length)
         {
             MostrarDialogo(
-            personajes[indiceFinal],
-            frases[indiceFinal]
+                personajes[indiceFinal],
+                frases[indiceFinal]
             );
         }
         else
@@ -294,13 +300,15 @@ public class UICombate : MonoBehaviour
             if (victoriaFinal)
             {
                 textoDialogo.text =
-                "¡VICTORIA! Has logrado enfrentarte a tu Sombra.";
+                    "¡VICTORIA! Has logrado enfrentarte a tu Sombra.";
             }
             else
             {
                 textoDialogo.text =
-                "DERROTA. Esta vez, la Sombra ha conseguido vencerte.";
+                    "DERROTA. Esta vez, la Sombra ha conseguido vencerte.";
             }
+
+            SeleccionarBoton(botonReiniciar);
         }
     }
 
@@ -380,7 +388,73 @@ public class UICombate : MonoBehaviour
         botonContinuar.gameObject.SetActive(true);
 
         ActualizarDatos();
+
+        SeleccionarBoton(botonContinuar);
     }
+
+    private void SeleccionarBoton(Button boton)
+    {
+        if (MenuPausa.EstaPausado)
+            return;
+
+        if (EventSystem.current != null &&
+            boton != null &&
+            boton.isActiveAndEnabled &&
+            boton.IsInteractable())
+        {
+            EventSystem.current.SetSelectedGameObject(
+                boton.gameObject
+            );
+        }
+    }
+
+    private void ActualizarNavegacionPalabras()
+    {
+        Button[] botones =
+        {
+        botonRecordar,
+        botonCuestionar,
+        botonAceptar,
+        botonPerdonar,
+        botonAfirmar
+    };
+
+        for (int i = 0; i < botones.Length; i++)
+        {
+            Navigation nav = botones[i].navigation;
+            nav.mode = Navigation.Mode.Explicit;
+
+            Button anterior = null;
+            Button siguiente = null;
+
+            for (int j = i - 1; j >= 0; j--)
+            {
+                if (botones[j].IsInteractable())
+                {
+                    anterior = botones[j];
+                    break;
+                }
+            }
+
+            for (int j = i + 1; j < botones.Length; j++)
+            {
+                if (botones[j].IsInteractable())
+                {
+                    siguiente = botones[j];
+                    break;
+                }
+            }
+
+            nav.selectOnLeft = anterior;
+            nav.selectOnUp = anterior;
+            nav.selectOnRight = siguiente;
+            nav.selectOnDown = siguiente;
+
+            botones[i].navigation = nav;
+        }
+    }
+
+
 
     private void MostrarDialogo(string personaje, string mensaje)
     {
@@ -484,10 +558,16 @@ public class UICombate : MonoBehaviour
         botonAfirmar.interactable = activar;
 
         botonAceptar.interactable =
-        activar && gestorCombate.UsosAceptar > 0;
+            activar && gestorCombate.UsosAceptar > 0;
 
         botonPerdonar.interactable =
-        activar && gestorCombate.UsosPerdonar > 0;
+            activar && gestorCombate.UsosPerdonar > 0;
+
+        if (activar)
+        {
+            ActualizarNavegacionPalabras();
+            SeleccionarBoton(botonRecordar);
+        }
     }
 
     private DatosPalabra ObtenerDatosPalabra(TipoPalabra tipo)

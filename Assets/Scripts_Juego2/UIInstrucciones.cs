@@ -2,6 +2,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class UIInstrucciones : MonoBehaviour
 {
@@ -43,6 +44,13 @@ public class UIInstrucciones : MonoBehaviour
 
         // Configuramos el boton para comenzar.
         botonComenzar.onClick.AddListener(ComenzarCombate);
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(
+                botonComenzar.gameObject
+            );
+        }
     }
 
     private void Update()
@@ -59,7 +67,8 @@ public class UIInstrucciones : MonoBehaviour
             return;
 
         // La guia aparece mientras TAB esta presionado.
-        if (Input.GetKey(KeyCode.Tab))
+        if (Input.GetKey(KeyCode.Tab) ||
+      Input.GetKey(KeyCode.JoystickButton3))
         {
             panelGuiaPalabras.SetActive(true);
         }

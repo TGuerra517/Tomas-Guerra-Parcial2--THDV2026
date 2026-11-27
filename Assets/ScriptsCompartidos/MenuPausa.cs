@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class MenuPausa : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class MenuPausa : MonoBehaviour
     [SerializeField] private GameObject primeraOpcion;
 
     public static bool EstaPausado { get; private set; }
+    private GameObject seleccionAnterior;
 
     void Awake()
     {
@@ -60,6 +62,10 @@ public class MenuPausa : MonoBehaviour
             return;
         }
 
+        seleccionAnterior = EventSystem.current != null
+            ? EventSystem.current.currentSelectedGameObject
+            : null;
+
         EstaPausado = true;
         Time.timeScale = 0f;
 
@@ -77,9 +83,23 @@ public class MenuPausa : MonoBehaviour
         panelPausa.SetActive(false);
         panelOpciones.SetActive(false);
 
-        SeleccionarElemento(null);
-    }
+        Selectable seleccion = seleccionAnterior != null
+            ? seleccionAnterior.GetComponent<Selectable>()
+            : null;
 
+        if (seleccion != null &&
+            seleccion.isActiveAndEnabled &&
+            seleccion.IsInteractable())
+        {
+            SeleccionarElemento(seleccionAnterior);
+        }
+        else
+        {
+            SeleccionarElemento(null);
+        }
+
+        seleccionAnterior = null;
+    }
     public void AbrirOpciones()
     {
         panelPausa.SetActive(false);

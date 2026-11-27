@@ -5,16 +5,16 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Juego1/MenuPrincipal_Juego1.unity
     guid: e17727c61c9ebca4cb4de20ea5a9d0d9
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Juego2/MenuPrincipal_Juego2.unity
     guid: 9fe66348aabd06948ad6ccbf2d358d92
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Juego1/Juego1_Platformer.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Juego2/Juego2_TurnBasedRPG.unity
     guid: 59140e125c961f7488c31bd088323de8
   m_configObjects:
