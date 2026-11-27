@@ -5,8 +5,13 @@ public class PlayerJump : MonoBehaviour
 {
     [SerializeField] private float jumpForce = 5f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip sonidoSalto;
+    [SerializeField] private AudioClip sonidoCaida;
+
     private Rigidbody rb;
-    private bool isGrounded = false; 
+    private bool isGrounded = false;
+    private bool estuvoEnElAire = false;
 
     void Start()
     {
@@ -15,10 +20,19 @@ public class PlayerJump : MonoBehaviour
 
     void Update()
     {
+        if (MenuPausa.EstaPausado)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
+            estuvoEnElAire = true;
+
+            if (GestorAudio.Instancia != null)
+            {
+                GestorAudio.Instancia.ReproducirEfecto(sonidoSalto);
+            }
         }
     }
 
@@ -29,6 +43,16 @@ public class PlayerJump : MonoBehaviour
             // Solo se considera en el suelo si no está subiendo.
             if (rb.linearVelocity.y <= 0.1f)
             {
+                if (!isGrounded && estuvoEnElAire)
+                {
+                    if (GestorAudio.Instancia != null)
+                    {
+                        GestorAudio.Instancia.ReproducirEfecto(sonidoCaida);
+                    }
+
+                    estuvoEnElAire = false;
+                }
+
                 isGrounded = true;
             }
         }
@@ -39,8 +63,7 @@ public class PlayerJump : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = false;
+            estuvoEnElAire = true;
         }
     }
 }
-
-

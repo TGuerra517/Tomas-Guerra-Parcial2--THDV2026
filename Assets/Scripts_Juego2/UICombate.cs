@@ -145,6 +145,10 @@ public class UICombate : MonoBehaviour
     private string respuestaSombra;
     private bool esperandoDialogo;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip sonidoAtaqueJugador;
+    [SerializeField] private AudioClip sonidoAtaqueEnemigo;
+
     private void Start()
     {
 
@@ -335,6 +339,11 @@ public class UICombate : MonoBehaviour
 
         if (danioRealizado > 0)
         {
+            if (GestorAudio.Instancia != null)
+            {
+                GestorAudio.Instancia.ReproducirEfecto(sonidoAtaqueJugador);
+            }
+
             textoDanio.text = "Daño recibido sombra: " + danioRealizado;
             textoDanio.gameObject.SetActive(true);
         }
@@ -420,6 +429,11 @@ public class UICombate : MonoBehaviour
             if (!gestorCombate.CombateTerminado)
             {
                 gestorCombate.TurnoEnemigo();
+
+                if (GestorAudio.Instancia != null)
+                {
+                    GestorAudio.Instancia.ReproducirEfecto(sonidoAtaqueEnemigo);
+                }
 
                 MostrarDialogo("SOMBRA", frasesAtaqueSombra[indiceFraseAtaque]);
 
