@@ -27022,6 +27022,7 @@ MonoBehaviour:
   sensitivity: 2
   minAngle: -25
   maxAngle: 40
+  joystickLookSpeed: 90
   interfaz: {fileID: 1173440168}
 --- !u!1 &305428960
 GameObject:
@@ -56319,6 +56320,7 @@ MonoBehaviour:
   impulseForce: 2
   maxSpeed: 5
   deceleration: 2
+  joystickAcceleration: 12
 --- !u!54 &903801816
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -76946,7 +76948,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Presiona E para continuar
+  m_text: Presiona E/A para continuar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b4f356d7f4032047b8796256d6e84a1, type: 2}
   m_sharedMaterial: {fileID: -2932008436681370455, guid: 7b4f356d7f4032047b8796256d6e84a1, type: 2}
@@ -87279,7 +87281,7 @@ MonoBehaviour:
   m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
+  m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
@@ -150716,6 +150718,8 @@ MonoBehaviour:
   panelOpciones: {fileID: 7131157705331311261}
   interfazPensamientos: {fileID: 1173440168}
   nombreEscenaMenu: MenuPrincipal_Juego1
+  primerBotonPausa: {fileID: 7815938590527199880}
+  primeraOpcion: {fileID: 86423093344156673}
 --- !u!1 &2043844996
 GameObject:
   m_ObjectHideFlags: 0
@@ -156160,10 +156164,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnDown: {fileID: 6901858893587559512}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -156171,7 +156175,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.99215686, g: 0.73333335, b: 0.16470589, a: 1}
     m_HighlightedColor: {r: 0.7924528, g: 0.6638378, b: 0.38127437, a: 1}
     m_PressedColor: {r: 0.67295593, g: 0.4624579, b: 0, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.7254902, g: 0.54509807, b: 0.20784314, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -156258,10 +156262,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnDown: {fileID: 3423134807219058132}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -157180,10 +157184,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 565944038819636844}
+    m_SelectOnDown: {fileID: 5879812235134939143}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -157400,9 +157404,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
+    m_SelectOnUp: {fileID: 5879812235134939143}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -157411,7 +157415,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.99215686, g: 0.73333335, b: 0.16470589, a: 1}
     m_HighlightedColor: {r: 0.7921569, g: 0.6627451, b: 0.38039216, a: 1}
     m_PressedColor: {r: 0.6745098, g: 0.4627451, b: 0, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.7254902, g: 0.54509807, b: 0.20784314, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -157760,10 +157764,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 6901858893587559512}
+    m_SelectOnDown: {fileID: 9109497383751391596}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -157771,7 +157775,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.99215686, g: 0.73333335, b: 0.16470589, a: 1}
     m_HighlightedColor: {r: 0.7921569, g: 0.6627451, b: 0.38039216, a: 1}
     m_PressedColor: {r: 0.6745098, g: 0.4627451, b: 0, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.7254902, g: 0.54509807, b: 0.20784314, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -158156,10 +158160,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 3423134807219058132}
+    m_SelectOnDown: {fileID: 3981585313616530328}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -158712,10 +158716,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 123039432012010332}
+    m_SelectOnDown: {fileID: 4727949497890758530}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -158723,7 +158727,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.99215686, g: 0.73333335, b: 0.16470589, a: 1}
     m_HighlightedColor: {r: 0.7921569, g: 0.6627451, b: 0.38039216, a: 1}
     m_PressedColor: {r: 0.6745098, g: 0.4627451, b: 0, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.7254902, g: 0.54509807, b: 0.20784314, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -160205,9 +160209,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
+    m_SelectOnUp: {fileID: 4727949497890758530}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -160216,7 +160220,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.99215686, g: 0.73333335, b: 0.16470589, a: 1}
     m_HighlightedColor: {r: 0.7921569, g: 0.6627451, b: 0.38039216, a: 1}
     m_PressedColor: {r: 0.6745098, g: 0.4627451, b: 0, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.7254902, g: 0.54509807, b: 0.20784314, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1

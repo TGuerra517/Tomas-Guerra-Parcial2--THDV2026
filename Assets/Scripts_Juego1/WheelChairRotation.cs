@@ -6,6 +6,13 @@ public class WheelChairRotation : MonoBehaviour
 
     void Update()
     {
+        if (MenuPausa.EstaPausado || Time.timeScale == 0f)
+            return;
+
+        float izquierda = Mathf.Clamp01(Input.GetAxisRaw("JoystickLT"));
+        float derecha = Mathf.Clamp01(Input.GetAxisRaw("JoystickRT"));
+        transform.Rotate(0f, (derecha - izquierda) * rotationSpeed * Time.deltaTime, 0f);
+
         if (Input.GetMouseButton(0))
         {
             transform.Rotate(0f, -rotationSpeed * Time.deltaTime, 0f);

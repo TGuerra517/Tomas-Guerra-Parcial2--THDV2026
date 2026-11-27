@@ -1,6 +1,3 @@
-
-
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -32,7 +29,8 @@ public class UIpensamiento : MonoBehaviour
 
         if (juegoTerminado)
         {
-            if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKeyDown(KeyCode.R) ||
+                Input.GetKeyDown(KeyCode.JoystickButton0))
             {
                 Time.timeScale = 1f;
                 SceneManager.LoadScene(
@@ -43,7 +41,8 @@ public class UIpensamiento : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) ||
+            Input.GetKeyDown(KeyCode.JoystickButton0))
         {
             if (mensajesInicio != null)
             {
@@ -154,5 +153,6 @@ public class UIpensamiento : MonoBehaviour
         return mostrando;
     }
 }
+
 
 

@@ -9,6 +9,9 @@ public class WheelchairMovement : MonoBehaviour
     [SerializeField] private float maxSpeed = 5f;
     [SerializeField] private float deceleration = 2f;
 
+    [SerializeField] private float joystickAcceleration = 12f;
+    private float joystickInput;
+
     private Rigidbody rb;
     private float scrollInput;
 
@@ -19,6 +22,15 @@ public class WheelchairMovement : MonoBehaviour
 
     void Update()
     {
+        if (MenuPausa.EstaPausado || Time.timeScale == 0f)
+        {
+            scrollInput = 0f;
+            joystickInput = 0f;
+            return;
+        }
+
+        joystickInput = Input.GetAxisRaw("JoystickMove");
+
         // Detectamos el movimiento de la rueda
         scrollInput += Input.mouseScrollDelta.y;
     }
@@ -35,6 +47,9 @@ public class WheelchairMovement : MonoBehaviour
 
             scrollInput = 0;
         }
+
+        rb.AddForce(transform.forward * joystickInput * joystickAcceleration,
+            ForceMode.Acceleration);
 
         // Obtenemos la velocidad horizontal
         Vector3 velocity = rb.linearVelocity;

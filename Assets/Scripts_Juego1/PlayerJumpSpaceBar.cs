@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerJump : MonoBehaviour
@@ -23,7 +22,8 @@ public class PlayerJump : MonoBehaviour
         if (MenuPausa.EstaPausado)
             return;
 
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if ((Input.GetKeyDown(KeyCode.Space) ||
+             Input.GetKeyDown(KeyCode.JoystickButton9)) && isGrounded)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;

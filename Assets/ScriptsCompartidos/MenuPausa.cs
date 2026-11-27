@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class MenuPausa : MonoBehaviour
 {
@@ -13,6 +14,10 @@ public class MenuPausa : MonoBehaviour
     [Header("Menu principal")]
     public string nombreEscenaMenu;
 
+    [Header("Navegacion con joystick")]
+    [SerializeField] private GameObject primerBotonPausa;
+    [SerializeField] private GameObject primeraOpcion;
+
     public static bool EstaPausado { get; private set; }
 
     void Awake()
@@ -25,7 +30,9 @@ public class MenuPausa : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) ||
+            Input.GetKeyDown(KeyCode.JoystickButton7) ||
+            (EstaPausado && Input.GetKeyDown(KeyCode.JoystickButton1)))
         {
             if (EstaPausado)
             {
@@ -58,6 +65,8 @@ public class MenuPausa : MonoBehaviour
 
         panelPausa.SetActive(true);
         panelOpciones.SetActive(false);
+
+        SeleccionarElemento(primerBotonPausa);
     }
 
     public void Reanudar()
@@ -67,18 +76,24 @@ public class MenuPausa : MonoBehaviour
 
         panelPausa.SetActive(false);
         panelOpciones.SetActive(false);
+
+        SeleccionarElemento(null);
     }
 
     public void AbrirOpciones()
     {
         panelPausa.SetActive(false);
         panelOpciones.SetActive(true);
+
+        SeleccionarElemento(primeraOpcion);
     }
 
     public void VolverPausa()
     {
         panelOpciones.SetActive(false);
         panelPausa.SetActive(true);
+
+        SeleccionarElemento(primerBotonPausa);
     }
 
     public void VolverMenuPrincipal()
@@ -93,4 +108,14 @@ public class MenuPausa : MonoBehaviour
     {
         Application.Quit();
     }
+
+    private void SeleccionarElemento(GameObject elemento)
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(elemento);
+        }
+    }
+
 }

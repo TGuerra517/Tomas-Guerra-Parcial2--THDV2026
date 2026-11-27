@@ -1,5 +1,3 @@
-
-
 using UnityEngine;
 
 public class CameraLook : MonoBehaviour
@@ -7,6 +5,8 @@ public class CameraLook : MonoBehaviour
     [SerializeField] private float sensitivity = 3f;
     [SerializeField] private float minAngle = -30f;
     [SerializeField] private float maxAngle = 60f;
+
+    [SerializeField] private float joystickLookSpeed = 90f;
 
     public UIpensamiento interfaz;
 
@@ -34,6 +34,9 @@ public class CameraLook : MonoBehaviour
 
         verticalRotation -= mouseY * sensitivity;
 
+        float joystickY = Input.GetAxisRaw("JoystickLook");
+        verticalRotation -= joystickY * joystickLookSpeed * (sensitivity / 3f) * Time.deltaTime;
+
         verticalRotation = Mathf.Clamp(
             verticalRotation,
             minAngle,
@@ -50,4 +53,5 @@ public class CameraLook : MonoBehaviour
         sensitivity = 3f * multiplicador;
     }
 }
+
 
