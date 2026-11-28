@@ -34,4 +34,15 @@ MonoBehaviour:
     Menu de pausa
 
 
-    Nota: El jugador puede moverse mientras esta en el aire'
+    E/A: Avanzar texto
+
+
+    Click izquierdo/A (Menu de pausa):
+    Aceptar
+
+
+    Esc/B (Menu de pausa): Cancelar
+
+
+    Nota: El jugador puede moverse
+    mientras esta en el aire'

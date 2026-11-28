@@ -13763,7 +13763,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "TAB/Y \u2014 Consultar palabras \n\nEsc/Menu __ Menu de pausa\n\n\n"
+  m_text: "TAB/Y \u2014 Consultar palabras \nEsc/Menu __ Menu de pausa\nMouse/Stick
+    Izquierdo __Seleccionar Opciones\nClick Izquierdo/A __Aceptar\nEsc/B (Menu de
+    Pausa) __Cancelar\n\n\n\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b4f356d7f4032047b8796256d6e84a1, type: 2}
   m_sharedMaterial: {fileID: -2932008436681370455, guid: 7b4f356d7f4032047b8796256d6e84a1, type: 2}
@@ -13790,14 +13792,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 4
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -13859,8 +13861,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -705, y: -251}
-  m_SizeDelta: {x: 449.1809, y: 61.97998}
+  m_AnchoredPosition: {x: -686, y: -253}
+  m_SizeDelta: {x: 464.016, y: 227.456}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1854268777
 GameObject:
