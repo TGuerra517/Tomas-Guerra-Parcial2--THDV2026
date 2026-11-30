@@ -2,19 +2,23 @@ using UnityEngine;
 
 public class ControlVehiculo : MonoBehaviour
 {
-    [Header("Configuracion del movimiento")]
-    [SerializeField] private float velocidad = 8f;
-    [SerializeField] private float velocidadGiro = 100f;
+    [Header("Configuracion del vehiculo")]
+    [SerializeField] private DatosVehiculo datosVehiculo;
+
+    [Header("Estado de carrera")]
+    [SerializeField] private GestorCarrera gestorCarrera;
 
     void Update()
     {
+        if (gestorCarrera.CarreraFinalizada)
+            return;
+
         if (MenuPausa.EstaPausado || Time.timeScale == 0f)
             return;
 
-        // Movimiento automatico hacia adelante.
         transform.Translate(
-            Vector3.forward * velocidad * Time.deltaTime
-        );
+     Vector3.forward * datosVehiculo.velocidad * Time.deltaTime
+         );
 
         // Inputs del mouse.
         float izquierdaMouse = Input.GetMouseButton(0) ? 1f : 0f;
@@ -41,7 +45,7 @@ public class ControlVehiculo : MonoBehaviour
 
         transform.Rotate(
             0f,
-            direccionGiro * velocidadGiro * Time.deltaTime,
+            direccionGiro * datosVehiculo.velocidadGiro * Time.deltaTime,
             0f
         );
     }
