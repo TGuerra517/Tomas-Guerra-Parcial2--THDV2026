@@ -30,6 +30,10 @@ public class UIResultadosCarrera : MonoBehaviour
     private string nombreEscenaMenu =
         "MenuPrincipal_Juego3";
 
+    [Header("Audio de resultados")]
+    [SerializeField] private AudioClip sonidoVictoria;
+    [SerializeField] private AudioClip sonidoDerrota;
+
     private bool resultadoMostrado = false;
 
     private void Awake()
@@ -61,12 +65,20 @@ public class UIResultadosCarrera : MonoBehaviour
             textoTitulo.text = "VICTORIA";
             textoTitulo.color = colorVictoria;
             textoDescripcion.text = mensajeVictoria;
+
+            GestorAudio.Instancia?.ReproducirEfecto(
+                sonidoVictoria
+            );
         }
         else
         {
             textoTitulo.text = "DERROTA";
             textoTitulo.color = colorDerrota;
             textoDescripcion.text = mensajeDerrota;
+
+            GestorAudio.Instancia?.ReproducirEfecto(
+                sonidoDerrota
+            );
         }
 
         textoVueltas.text = "Vueltas completadas: " +

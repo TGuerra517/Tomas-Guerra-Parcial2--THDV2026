@@ -9,6 +9,11 @@ public class RecuperacionVehiculo : MonoBehaviour
 
     [SerializeField] private GestorCarrera gestorCarrera;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip sonidoRecuperacion;
+    [Range(0f, 3f)]
+    [SerializeField] private float volumenRecuperacion = 1f;
+
     private Vector3 posicionRecuperacion;
     private Quaternion rotacionRecuperacion;
 
@@ -78,5 +83,10 @@ public class RecuperacionVehiculo : MonoBehaviour
         transform.rotation = rotacionRecuperacion;
 
         tiempoFueraPista = 0f;
+
+        GestorAudio.Instancia?.ReproducirEfecto(
+            sonidoRecuperacion,
+            volumenRecuperacion
+        );
     }
 }

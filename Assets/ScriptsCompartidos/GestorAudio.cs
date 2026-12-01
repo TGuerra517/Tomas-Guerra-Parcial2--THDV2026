@@ -13,9 +13,14 @@ public class GestorAudio : MonoBehaviour
 
     public void ReproducirEfecto(AudioClip sonido)
     {
+        ReproducirEfecto(sonido, 1f);
+    }
+
+    public void ReproducirEfecto(AudioClip sonido, float volumen)
+    {
         if (sonido != null && fuenteEfectos != null)
         {
-            fuenteEfectos.PlayOneShot(sonido);
+            fuenteEfectos.PlayOneShot(sonido, volumen);
         }
     }
 }

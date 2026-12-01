@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 437f32eed231fe9458b6320b43c21ccd, type: 3}
   m_Name: CarreraPrincipal
   m_EditorClassIdentifier: Assembly-CSharp::DatosCarrera
-  vueltasTotales: 1
+  vueltasTotales: 3
   cantidadCheckpoints: 7
   tiempoLimite: 120
-  incrementoVelocidadPorVuelta: 0.3
-  incrementoGiroPorVuelta: 0.15
+  incrementoVelocidadPorVuelta: 0.5
+  incrementoGiroPorVuelta: 0.3

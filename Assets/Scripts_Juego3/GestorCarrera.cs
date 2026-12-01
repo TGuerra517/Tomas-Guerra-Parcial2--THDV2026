@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class GestorCarrera : MonoBehaviour
@@ -6,6 +7,31 @@ public class GestorCarrera : MonoBehaviour
     [SerializeField] private DatosCarrera datosCarrera;
 
     [SerializeField] private ControlVehiculo controlVehiculo;
+
+    [Header("Efectos de sonido")]
+    [SerializeField] private AudioClip sonidoCheckpoint;
+    [SerializeField] private AudioClip sonidoNuevaVuelta;
+    [SerializeField] private AudioClip sonidoUltimaVuelta;
+    [SerializeField] private AudioClip sonidoAdvertencia;
+
+    [Header("Volumen de efectos")]
+
+    [Range(0f, 3f)]
+    [SerializeField] private float volumenCheckpoint = 1f;
+
+    [Range(0f, 3f)]
+    [SerializeField] private float volumenNuevaVuelta = 1f;
+
+    [Range(0f, 3f)]
+    [SerializeField] private float volumenUltimaVuelta = 1f;
+
+    [Range(0f, 3f)]
+    [SerializeField] private float volumenAdvertencia = 1f;
+
+    [Header("Advertencia de tiempo")]
+    [SerializeField] private float tiempoAdvertencia = 10f;
+
+    private bool advertenciaReproducida = false;
 
     private int vueltasCompletadas = 0;
     private int siguienteCheckpoint = 1;
@@ -17,8 +43,9 @@ public class GestorCarrera : MonoBehaviour
 
     public bool CarreraCompletada { get; private set; }
     public bool CarreraFinalizada { get; private set; }
+
     public int CheckpointsTotales =>
-    datosCarrera.cantidadCheckpoints;
+        datosCarrera.cantidadCheckpoints;
 
     public int CheckpointsAlcanzados =>
         siguienteCheckpoint == 0
@@ -35,7 +62,8 @@ public class GestorCarrera : MonoBehaviour
 
     private void Update()
     {
-        if (CarreraFinalizada || MenuPausa.EstaPausado)
+        if (CarreraFinalizada || MenuPausa.EstaPausado ||
+            Time.timeScale == 0f)
             return;
 
         tiempoRestante -= Time.deltaTime;
@@ -44,12 +72,24 @@ public class GestorCarrera : MonoBehaviour
         {
             tiempoRestante = 0f;
             FinalizarCarrera(false);
+            return;
+        }
+
+        if (tiempoRestante <= tiempoAdvertencia &&
+            !advertenciaReproducida)
+        {
+            advertenciaReproducida = true;
+
+            GestorAudio.Instancia?.ReproducirEfecto(
+     sonidoAdvertencia, volumenAdvertencia
+ );
         }
     }
 
     public bool RegistrarCheckpoint(int numero)
     {
-        if (CarreraFinalizada || MenuPausa.EstaPausado)
+        if (CarreraFinalizada || MenuPausa.EstaPausado ||
+            Time.timeScale == 0f)
             return false;
 
         if (numero != siguienteCheckpoint)
@@ -75,11 +115,29 @@ public class GestorCarrera : MonoBehaviour
                     datosCarrera.incrementoVelocidadPorVuelta,
                     datosCarrera.incrementoGiroPorVuelta
                 );
+
+                if (VueltaActual == VueltasTotales &&
+                    sonidoUltimaVuelta != null)
+                {
+                    GestorAudio.Instancia?.ReproducirEfecto(
+      sonidoUltimaVuelta, volumenUltimaVuelta
+  ); ;
+                }
+                else
+                {
+                    GestorAudio.Instancia?.ReproducirEfecto(
+     sonidoNuevaVuelta, volumenNuevaVuelta
+ );
+                }
             }
         }
         else
         {
             Debug.Log("Checkpoint alcanzado: " + numero);
+
+            GestorAudio.Instancia?.ReproducirEfecto(
+      sonidoCheckpoint, volumenCheckpoint
+  );
 
             if (numero == datosCarrera.cantidadCheckpoints)
             {
