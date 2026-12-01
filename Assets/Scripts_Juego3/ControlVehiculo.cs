@@ -8,6 +8,9 @@ public class ControlVehiculo : MonoBehaviour
     [Header("Estado de carrera")]
     [SerializeField] private GestorCarrera gestorCarrera;
 
+    private float multiplicadorVelocidad = 1f;
+    private float multiplicadorGiro = 1f;
+
     void Update()
     {
         if (gestorCarrera.CarreraFinalizada)
@@ -17,7 +20,7 @@ public class ControlVehiculo : MonoBehaviour
             return;
 
         transform.Translate(
-     Vector3.forward * datosVehiculo.velocidad * Time.deltaTime
+     Vector3.forward * (datosVehiculo.velocidad * multiplicadorVelocidad) * Time.deltaTime
          );
 
         // Inputs del mouse.
@@ -45,8 +48,24 @@ public class ControlVehiculo : MonoBehaviour
 
         transform.Rotate(
             0f,
-            direccionGiro * datosVehiculo.velocidadGiro * Time.deltaTime,
+            direccionGiro * (datosVehiculo.velocidadGiro * multiplicadorGiro) * Time.deltaTime,
             0f
         );
     }
+
+    public void ActualizarDificultad(
+    int vueltaActual,
+    float incrementoVelocidad,
+    float incrementoGiro)
+    {
+        int vueltasCompletadas = Mathf.Max(0, vueltaActual - 1);
+
+        multiplicadorVelocidad =
+            1f + vueltasCompletadas * incrementoVelocidad;
+
+        multiplicadorGiro =
+            1f + vueltasCompletadas * incrementoGiro;
+    }
+
+
 }

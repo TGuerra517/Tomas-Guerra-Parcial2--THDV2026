@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Vehiculo2
   m_EditorClassIdentifier: Assembly-CSharp::DatosVehiculo
   velocidad: 15
-  velocidadGiro: 150
+  velocidadGiro: 170
   toleranciaFueraPista: 1

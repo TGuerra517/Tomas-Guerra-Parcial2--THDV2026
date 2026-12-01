@@ -5,6 +5,8 @@ public class GestorCarrera : MonoBehaviour
     [Header("Configuracion de carrera")]
     [SerializeField] private DatosCarrera datosCarrera;
 
+    [SerializeField] private ControlVehiculo controlVehiculo;
+
     private int vueltasCompletadas = 0;
     private int siguienteCheckpoint = 1;
     private float tiempoRestante;
@@ -65,6 +67,14 @@ public class GestorCarrera : MonoBehaviour
             if (vueltasCompletadas >= datosCarrera.vueltasTotales)
             {
                 FinalizarCarrera(true);
+            }
+            else
+            {
+                controlVehiculo.ActualizarDificultad(
+                    VueltaActual,
+                    datosCarrera.incrementoVelocidadPorVuelta,
+                    datosCarrera.incrementoGiroPorVuelta
+                );
             }
         }
         else

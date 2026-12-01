@@ -10,4 +10,12 @@ public class DatosCarrera : ScriptableObject
     public int vueltasTotales = 3;
     public int cantidadCheckpoints = 7;
     public float tiempoLimite = 120f;
+
+    [Header("Dificultad progresiva")]
+    [Range(0f, 1f)]
+    public float incrementoVelocidadPorVuelta = 0.3f;
+
+    [Range(0f, 1f)]
+    public float incrementoGiroPorVuelta = 0.15f;
+
 }
