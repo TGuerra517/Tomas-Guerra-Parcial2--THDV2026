@@ -13,4 +13,15 @@ MonoBehaviour:
   m_Name: ControlesCarrera
   m_EditorClassIdentifier: Assembly-CSharp::DatosPensamiento
   titulo: Controles
-  contenido: 'Girar: click derecho e izquierdo/ LT Y RT'
+  contenido: 'Girar: Click derecho e izquierdo/ LT Y RT
+
+    Ir al menu de pausa:
+    Esc/B
+
+    Aceptar (Dentro del menu): Click Izq/A
+
+    Cancelar (Dentro del menu):
+    Esc/B
+
+
+    Advertencia: Cada vez que se completa una vuelta, la velocidad aumenta.'

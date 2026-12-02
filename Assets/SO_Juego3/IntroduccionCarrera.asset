@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: IntroduccionCarrera
   m_EditorClassIdentifier: Assembly-CSharp::DatosPensamiento
   titulo: Mi objetivo
-  contenido: Uff, la antigua pista del abuelo esta hecha un desastre. Nadie la cuida
-    desde que murio. Esta muy oscuro, pero voy a superar su record de tres vueltas.
+  contenido: "Uff, la antigua pista del abuelo, que viejas epocas. Nadie viene aca
+    desde que murio. Esta algo oscuro, y estoy borracho, pero voy a superar su record
+    de tres vueltas. \xA1VAMOS!"

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarreraPrincipal
   m_EditorClassIdentifier: Assembly-CSharp::DatosCarrera
   vueltasTotales: 3
-  cantidadCheckpoints: 7
-  tiempoLimite: 120
-  incrementoVelocidadPorVuelta: 0.5
-  incrementoGiroPorVuelta: 0.3
+  cantidadCheckpoints: 5
+  tiempoLimite: 45
+  incrementoVelocidadPorVuelta: 0.3
+  incrementoGiroPorVuelta: 0.125

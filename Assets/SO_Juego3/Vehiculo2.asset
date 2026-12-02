@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98b70cb255a6565458a57f770eaea5c1, type: 3}
   m_Name: Vehiculo2
   m_EditorClassIdentifier: Assembly-CSharp::DatosVehiculo
-  velocidad: 15
-  velocidadGiro: 170
-  toleranciaFueraPista: 1
+  velocidad: 17.5
+  velocidadGiro: 180
+  toleranciaFueraPista: 0.5
